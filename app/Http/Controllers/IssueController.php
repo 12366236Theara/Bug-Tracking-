@@ -13,10 +13,36 @@ use Illuminate\Support\Facades\Auth;
 
 class IssueController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $issues = Issue::with(['project', 'assignee', 'status', 'priority'])->get();
-        return view('issues', compact('issues')); // ✅ fix view path
+        $query = Issue::with(['project', 'assignee', 'status', 'priority']);
+
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function ($query) use ($search) {
+                $query->where('issue_title', 'like', "%{$search}%")
+                      ->orWhere('issue_description', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('project_id')) {
+            $query->where('project_id', $request->project_id);
+        }
+
+        if ($request->filled('status_id')) {
+            $query->where('status_id', $request->status_id);
+        }
+
+        if ($request->filled('priority_id')) {
+            $query->where('priority_id', $request->priority_id);
+        }
+
+        $issues = $query->orderBy('issue_id', 'desc')->get();
+        $projects   = Project::all();
+        $statuses   = IssueStatus::all();
+        $priorities = Priority::all();
+
+        return view('issues', compact('issues', 'projects', 'statuses', 'priorities'));
     }
 
     public function create()
@@ -46,6 +72,8 @@ class IssueController extends Controller
         $issue = new Issue($request->all());
         $issue->reported_by = Auth::id();
         $issue->save();
+
+        $this->logIssueActivity($issue, 'Created issue', null, $issue->issue_title);
 
         return redirect()->route('issues.index')->with('success', 'Issue created successfully.');
     }
@@ -78,7 +106,27 @@ class IssueController extends Controller
         ]);
 
         $issue = Issue::findOrFail($id);
+        $oldStatusName = optional($issue->status)->status_name;
+        $oldTitle = $issue->issue_title;
+
         $issue->update($request->all());
+        $issue->refresh();
+
+        if ($oldStatusName !== optional($issue->status)->status_name) {
+            $this->logIssueActivity(
+                $issue,
+                'Updated issue status',
+                $oldStatusName,
+                optional($issue->status)->status_name
+            );
+        } else {
+            $this->logIssueActivity(
+                $issue,
+                'Updated issue',
+                $oldTitle,
+                $issue->issue_title
+            );
+        }
 
         return redirect()->route('issues.index')->with('success', 'Issue updated successfully.');
     }
@@ -86,6 +134,7 @@ class IssueController extends Controller
     public function destroy($id)
     {
         $issue = Issue::findOrFail($id);
+        $this->logIssueActivity($issue, 'Deleted issue', $issue->issue_title, null);
         $issue->delete();
 
         return redirect()->route('issues.index')->with('success', 'Issue deleted successfully.');

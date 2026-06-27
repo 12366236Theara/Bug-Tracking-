@@ -17,12 +17,15 @@ class IssueCommentController extends Controller
 
         Issue::findOrFail($issueId);
 
-        IssueComment::create([
+        $comment = IssueComment::create([
             'issue_id'     => $issueId,
             'user_id'      => Auth::id(),
             'comment_text' => $request->comment_text,
             'created_at'   => now(),
         ]);
+
+        $issue = Issue::findOrFail($issueId);
+        $this->logIssueActivity($issue, 'Added comment', null, substr($comment->comment_text, 0, 120));
 
         return redirect()->back()->with('success', 'Comment added.');
     }
@@ -45,7 +48,11 @@ class IssueCommentController extends Controller
                                ->where('user_id', Auth::id())
                                ->findOrFail($commentId);
 
+        $oldText = $comment->comment_text;
         $comment->update(['comment_text' => $request->comment_text]);
+
+        $issue = Issue::findOrFail($issueId);
+        $this->logIssueActivity($issue, 'Updated comment', substr($oldText, 0, 120), substr($request->comment_text, 0, 120));
 
         return redirect()->route('issues.show', $issueId)->with('success', 'Comment updated.');
     }
@@ -55,6 +62,9 @@ class IssueCommentController extends Controller
         $comment = IssueComment::where('issue_id', $issueId)
                                ->where('user_id', Auth::id())
                                ->findOrFail($commentId);
+
+        $issue = Issue::findOrFail($issueId);
+        $this->logIssueActivity($issue, 'Deleted comment', substr($comment->comment_text, 0, 120), null);
 
         $comment->delete();
 

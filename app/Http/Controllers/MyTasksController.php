@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Issue;
 use App\Models\IssueStatus;
 use App\Models\Priority;
+use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -20,21 +21,32 @@ class MyTasksController extends Controller
         $query = Issue::with(['project', 'assignee', 'status', 'priority'])
                       ->where('assigned_to', $userId);
 
-        // Optional filter by status
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function ($query) use ($search) {
+                $query->where('issue_title', 'like', "%{$search}%")
+                      ->orWhere('issue_description', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('project_id')) {
+            $query->where('project_id', $request->project_id);
+        }
+
         if ($request->filled('status_id')) {
             $query->where('status_id', $request->status_id);
         }
 
-        // Optional filter by priority
         if ($request->filled('priority_id')) {
             $query->where('priority_id', $request->priority_id);
         }
 
         $tasks      = $query->orderBy('due_date', 'asc')->get();
+        $projects   = Project::all();
         $statuses   = IssueStatus::all();
         $priorities = Priority::all();
 
-        return view('my-tasks', compact('tasks', 'statuses', 'priorities'));
+        return view('my-tasks', compact('tasks', 'projects', 'statuses', 'priorities'));
     }
 
     /**
@@ -62,6 +74,7 @@ class MyTasksController extends Controller
         $userId = Auth::id();
         $task   = Issue::where('assigned_to', $userId)->findOrFail($id);
 
+        $oldStatusName = optional($task->status)->status_name;
         $task->status_id = $request->status_id;
 
         // Auto-set timestamps based on status
@@ -74,6 +87,14 @@ class MyTasksController extends Controller
         }
 
         $task->save();
+        $task->refresh();
+
+        $this->logIssueActivity(
+            $task,
+            'Updated task status',
+            $oldStatusName,
+            optional($task->status)->status_name
+        );
 
         return redirect()->route('my-tasks.index')->with('success', 'Task status updated.');
     }

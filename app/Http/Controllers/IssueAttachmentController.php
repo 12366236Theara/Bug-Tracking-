@@ -23,7 +23,7 @@ class IssueAttachmentController extends Controller
         $fileType = $file->getClientMimeType();
         $filePath = $file->storeAs("attachments/issues/{$issueId}", $file->hashName(), 'public');
 
-        IssueAttachment::create([
+        $attachment = IssueAttachment::create([
             'issue_id'    => $issueId,
             'uploaded_by' => Auth::id(),
             'file_name'   => $fileName,
@@ -31,6 +31,9 @@ class IssueAttachmentController extends Controller
             'file_type'   => $fileType,
             'uploaded_at' => now(),
         ]);
+
+        $issue = Issue::findOrFail($issueId);
+        $this->logIssueActivity($issue, 'Added attachment', null, $attachment->file_name);
 
         return redirect()->back()->with('success', 'Attachment uploaded successfully.');
     }
@@ -49,6 +52,9 @@ class IssueAttachmentController extends Controller
     public function destroy($issueId, $attachmentId)
     {
         $attachment = IssueAttachment::where('issue_id', $issueId)->findOrFail($attachmentId);
+
+        $issue = Issue::findOrFail($issueId);
+        $this->logIssueActivity($issue, 'Deleted attachment', $attachment->file_name, null);
 
         if (Storage::disk('public')->exists($attachment->file_path)) {
             Storage::disk('public')->delete($attachment->file_path);

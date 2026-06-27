@@ -9,7 +9,24 @@
 
 {{-- Filters --}}
 <form method="GET" action="{{ route('my-tasks.index') }}" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" name="search" class="form-control" placeholder="Search my tasks..."
+                   value="{{ request('search') }}">
+        </div>
+    </div>
     <div class="col-md-3">
+        <select name="project_id" class="form-select">
+            <option value="">All Projects</option>
+            @foreach($projects as $project)
+                <option value="{{ $project->project_id }}" {{ request('project_id') == $project->project_id ? 'selected' : '' }}>
+                    {{ $project->project_name }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+    <div class="col-md-2">
         <select name="status_id" class="form-select">
             <option value="">All Statuses</option>
             @foreach($statuses as $status)
@@ -19,7 +36,7 @@
             @endforeach
         </select>
     </div>
-    <div class="col-md-3">
+    <div class="col-md-2">
         <select name="priority_id" class="form-select">
             <option value="">All Priorities</option>
             @foreach($priorities as $priority)
@@ -29,11 +46,9 @@
             @endforeach
         </select>
     </div>
-    <div class="col-md-2">
-        <button type="submit" class="btn btn-primary w-100">Filter</button>
-    </div>
-    <div class="col-md-2">
-        <a href="{{ route('my-tasks.index') }}" class="btn btn-outline-secondary w-100">Reset</a>
+    <div class="col-md-1 d-grid">
+        <button type="submit" class="btn btn-primary">Go</button>
+        <a href="{{ route('my-tasks.index') }}" class="btn btn-outline-secondary mt-2">Reset</a>
     </div>
 </form>
 

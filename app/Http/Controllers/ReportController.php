@@ -40,7 +40,7 @@ class ReportController extends Controller
         Report::create([
             'report_type'  => $request->report_type,
             'report_date'  => $request->report_date,
-            'generated_by' => session('user')->user_id ?? 1,
+            'generated_by' => auth()->id() ?? 1,
             'file_path'    => $request->file_path,
             'created_at'   => now(),
         ]);
@@ -64,9 +64,42 @@ class ReportController extends Controller
     public function download($id)
     {
         $report = Report::findOrFail($id);
+        $path   = $report->file_path;
 
-        if ($report->file_path && Storage::exists($report->file_path)) {
-            return Storage::download($report->file_path);
+        if (empty($path)) {
+            return redirect()->back()->with('error', 'File not found.');
+        }
+
+        $candidates = array_unique(array_filter([
+            $path,
+            preg_replace('#^/storage/#', '', $path),
+            preg_replace('#^storage/#', '', $path),
+            preg_replace('#^/storage/app/public/#', '', $path),
+            preg_replace('#^storage/app/public/#', '', $path),
+        ]));
+
+        foreach ($candidates as $candidate) {
+            if (Storage::disk('local')->exists($candidate)) {
+                return Storage::disk('local')->download($candidate);
+            }
+            if (Storage::disk('public')->exists($candidate)) {
+                return Storage::disk('public')->download($candidate);
+            }
+        }
+
+        foreach ($candidates as $candidate) {
+            if (file_exists($candidate)) {
+                return response()->download($candidate);
+            }
+            if (file_exists(storage_path('app/' . $candidate))) {
+                return response()->download(storage_path('app/' . $candidate));
+            }
+            if (file_exists(storage_path('app/public/' . $candidate))) {
+                return response()->download(storage_path('app/public/' . $candidate));
+            }
+            if (file_exists(public_path($candidate))) {
+                return response()->download(public_path($candidate));
+            }
         }
 
         return redirect()->back()->with('error', 'File not found.');
@@ -78,9 +111,35 @@ class ReportController extends Controller
     public function destroy($id)
     {
         $report = Report::findOrFail($id);
+        $path   = $report->file_path;
 
-        if ($report->file_path && Storage::exists($report->file_path)) {
-            Storage::delete($report->file_path);
+        if (!empty($path)) {
+            $candidates = array_unique(array_filter([
+                $path,
+                preg_replace('#^/storage/#', '', $path),
+                preg_replace('#^storage/#', '', $path),
+                preg_replace('#^/storage/app/public/#', '', $path),
+                preg_replace('#^storage/app/public/#', '', $path),
+            ]));
+
+            foreach ($candidates as $candidate) {
+                if (Storage::disk('local')->exists($candidate)) {
+                    Storage::disk('local')->delete($candidate);
+                    break;
+                }
+                if (Storage::disk('public')->exists($candidate)) {
+                    Storage::disk('public')->delete($candidate);
+                    break;
+                }
+                if (file_exists(storage_path('app/' . $candidate))) {
+                    unlink(storage_path('app/' . $candidate));
+                    break;
+                }
+                if (file_exists(storage_path('app/public/' . $candidate))) {
+                    unlink(storage_path('app/public/' . $candidate));
+                    break;
+                }
+            }
         }
 
         $report->delete();

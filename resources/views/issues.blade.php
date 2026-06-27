@@ -17,23 +17,49 @@
 <!-- Filters -->
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-body">
-        <div class="row g-3">
-            <div class="col-md-6">
+        <form method="GET" action="{{ route('issues.index') }}" class="row g-3 align-items-end">
+            <div class="col-md-4">
                 <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-search"></i></span>
-                    <input type="text" class="form-control" placeholder="Search issues...">
+                    <input name="search" type="text" class="form-control" placeholder="Search issues..."
+                           value="{{ request('search') }}">
                 </div>
             </div>
             <div class="col-md-2">
-                <select class="form-select"><option>All Projects</option></select>
+                <select name="project_id" class="form-select">
+                    <option value="">All Projects</option>
+                    @foreach($projects as $project)
+                        <option value="{{ $project->project_id }}" {{ request('project_id') == $project->project_id ? 'selected' : '' }}>
+                            {{ $project->project_name }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
             <div class="col-md-2">
-                <select class="form-select"><option>All Statuses</option></select>
+                <select name="status_id" class="form-select">
+                    <option value="">All Statuses</option>
+                    @foreach($statuses as $status)
+                        <option value="{{ $status->status_id }}" {{ request('status_id') == $status->status_id ? 'selected' : '' }}>
+                            {{ $status->status_name }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
             <div class="col-md-2">
-                <select class="form-select"><option>All Priorities</option></select>
+                <select name="priority_id" class="form-select">
+                    <option value="">All Priorities</option>
+                    @foreach($priorities as $priority)
+                        <option value="{{ $priority->priority_id }}" {{ request('priority_id') == $priority->priority_id ? 'selected' : '' }}>
+                            {{ $priority->priority_name }}
+                        </option>
+                    @endforeach
+                </select>
             </div>
-        </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary">Filter</button>
+                <a href="{{ route('issues.index') }}" class="btn btn-outline-secondary mt-2">Reset</a>
+            </div>
+        </form>
     </div>
 </div>
 

@@ -84,7 +84,7 @@ The Bug Tracking System is an enterprise-grade issue management platform built w
 - **npm**: v6+
 
 ## Quick Start
- 
+
 ### 1. Installation
 
 ```bash
