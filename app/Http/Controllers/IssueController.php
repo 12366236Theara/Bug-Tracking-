@@ -52,7 +52,7 @@ class IssueController extends Controller
 
     public function show($id)
     {
-        $issue = Issue::with(['project', 'assignee', 'reporter', 'status', 'priority'])
+        $issue = Issue::with(['project', 'assignee', 'reporter', 'status', 'priority', 'attachments.user'])
                       ->findOrFail($id); // ✅ findOrFail instead of find (returns 404 if not found)
         return view('issues.show', compact('issue'));
     }

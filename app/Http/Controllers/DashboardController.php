@@ -11,6 +11,19 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        $currentUser = auth()->user();
+
+        if ($currentUser) {
+            $currentUser->load('role');
+        }
+
+        $isAdmin = false;
+        if ($currentUser && $currentUser->role) {
+            $isAdmin = $currentUser->role->role_name === 'Admin';
+        }
+
+        $roleLabel = $this->resolveRoleLabel($currentUser);
+
         $totalBugs = Issue::count();
         
         // Assuming statuses might match these names (case insensitive typically, or just use IDs if we know them)
@@ -56,8 +69,28 @@ class DashboardController extends Controller
             ->get();
 
         return view('dashboard', compact(
+            'currentUser', 'isAdmin', 'roleLabel',
             'totalBugs', 'openBugs', 'inProgressBugs', 'resolvedBugs', 'closedBugs',
             'statusCounts', 'priorityCounts', 'recentActivities'
         ));
+    }
+
+    private function resolveRoleLabel($user): string
+    {
+        $roleName = optional(optional($user)->role)->role_name ?? 'User';
+
+        if (str_contains(strtolower($roleName), 'admin')) {
+            return 'Admin';
+        }
+
+        if (str_contains(strtolower($roleName), 'manager')) {
+            return 'Manager';
+        }
+
+        if (str_contains(strtolower($roleName), 'developer')) {
+            return 'Developer';
+        }
+
+        return 'Reporter';
     }
 }

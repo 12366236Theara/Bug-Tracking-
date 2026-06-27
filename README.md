@@ -1,64 +1,359 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# Bug Tracking System
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A comprehensive web-based bug tracking and issue management system built with Laravel 8, designed to help development teams efficiently manage, track, and resolve software issues and bugs.
 
-## About Laravel
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
+![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The Bug Tracking System is an enterprise-grade issue management platform built with Laravel 8 and modern web technologies. It enables teams to:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Overview
 
-## Learning Laravel
+The Bug Tracking System is an enterprise-grade issue management platform built with Laravel 8 and modern web technologies. It enables teams to:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Create and manage multiple projects
+- Report, track, and resolve bugs with full details
+- Collaborate through comments and file attachments
+- Assign issues and track progress
+- Generate comprehensive reports
+- Manage team members and permissions
+- Receive real-time notifications
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 1500 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Quick Links
 
-## Laravel Sponsors
+- 📖 **[Installation Guide](INSTALLATION.md)** - Step-by-step setup instructions
+- 🎯 **[Features Guide](FEATURES.md)** - Complete feature reference
+- 💾 **[Database Schema](DATABASE.md)** - Database design and relationships
+- 🔌 **[API Documentation](API.md)** - REST API endpoints
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Key Features
 
-### Premium Partners
+### Project Management
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+- Create and organize multiple projects
+- Add and manage team members with different roles
+- Set project timelines and track progress
+- Configure project-specific settings
 
-## Contributing
+### Issue Tracking
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Comprehensive issue details (title, description, steps to reproduce)
+- Priority and severity levels
+- Status workflow (Open → In Progress → Resolved → Closed)
+- Due date tracking and deadline management
+- Issue assignment and reassignment
+- Duplicate detection and linking
 
-## Code of Conduct
+### Team Collaboration
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- Add comments to discuss issues
+- Mention team members (@username)
+- Upload file attachments (up to 50MB)
+- View activity history for all issues
+- Threaded discussions
+- Real-time notifications
 
-## Security Vulnerabilities
+### Reporting
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Issue summary reports
+- Team performance analytics
+- Project status reports
+- Trend analysis
+- Export to PDF, Excel, CSV formats
+
+### Advanced Features
+
+- Dashboard with key metrics
+- "My Tasks" view for personal assignments
+- Notification center
+- Bulk operations
+- Advanced filtering and search
+- Activity audit trail
+- Role-based access control
+
+## System Requirements
+
+- **PHP**: 7.3+ or 8.0+
+- **Laravel**: 8.75+
+- **MySQL**: 5.7+
+- **Composer**: Latest version
+- **Node.js**: v12+
+- **npm**: v6+
+
+## Quick Start
+ 
+### 1. Installation
+
+```bash
+cd bugtrackingsystem
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+### 2. Database Setup
+
+```bash
+# Create database
+mysql -u root -p -e "CREATE DATABASE bug_tracking_system;"
+
+# Run migrations
+php artisan migrate
+
+# Seed sample data (optional)
+php artisan db:seed
+```
+
+### 3. Frontend Setup
+
+```bash
+npm install
+npm run dev
+```
+
+### 4. Start Server
+
+```bash
+php artisan serve
+```
+
+Visit: `http://localhost:8000`
+
+**Default Credentials** (if seeded):
+
+- Email: `admin@example.com`
+- Password: `password`
+
+## Project Structure
+
+```
+app/
+├── Http/Controllers/        # Application controllers
+│   ├── ProjectController.php
+│   ├── IssueController.php
+│   ├── UserController.php
+│   ├── NotificationController.php
+│   ├── ReportController.php
+│   └── ...
+├── Models/                  # Eloquent models
+│   ├── Project.php
+│   ├── Issue.php
+│   ├── User.php
+│   ├── IssueComment.php
+│   ├── IssueAttachment.php
+│   └── ...
+└── Providers/              # Service providers
+
+database/
+├── migrations/             # Database migrations
+├── seeders/               # Database seeders
+└── factories/             # Model factories
+
+routes/
+├── web.php                # Web routes
+├── api.php                # API routes
+└── channels.php           # Broadcasting channels
+
+resources/
+├── views/                 # Blade templates
+├── css/                   # Stylesheets
+└── js/                    # JavaScript files
+```
+
+## Core Routes
+
+### Authentication
+
+- `GET /login` - Login page
+- `POST /login` - Handle login
+- `POST /logout` - Handle logout
+- `GET /register` - Registration page
+- `POST /register` - Handle registration
+
+### Dashboard & Projects
+
+- `GET /dashboard` - Main dashboard
+- `GET /projects` - View all projects
+- `POST /projects` - Create project
+- `GET /projects/{id}` - View project
+- `PUT /projects/{id}` - Update project
+- `DELETE /projects/{id}` - Delete project
+
+### Issues
+
+- `GET /issues` - View all issues
+- `POST /issues` - Create issue
+- `GET /issues/{id}` - View issue details
+- `PUT /issues/{id}` - Update issue
+- `DELETE /issues/{id}` - Delete issue
+
+### Team Management
+
+- `GET /projects/{id}/members` - View team
+- `POST /projects/{id}/members` - Add member
+- `DELETE /projects/{id}/members/{userId}` - Remove member
+
+### Personal
+
+- `GET /my-tasks` - View assigned tasks
+- `GET /notifications` - View notifications
+- `POST /notifications/mark-all-read` - Mark notifications
+
+See [API.md](API.md) for complete API documentation.
+
+## Models & Relationships
+
+### Key Models
+
+- **User** - System users with roles
+- **Project** - Projects containing issues
+- **Issue** - Individual bug reports or tasks
+- **IssueComment** - Comments on issues
+- **IssueAttachment** - Files attached to issues
+- **ProjectMember** - Team members in projects
+- **Notification** - System notifications
+- **Report** - Generated reports
+
+See [DATABASE.md](DATABASE.md) for complete schema documentation.
+
+## User Roles
+
+| Role            | Permissions                                       |
+| --------------- | ------------------------------------------------- |
+| Admin           | Full system access, manage all users and projects |
+| Project Manager | Create/edit projects, manage team members         |
+| Developer       | Create/update issues, add comments                |
+| QA              | Report issues, add test results                   |
+| User            | Basic access, limited issue creation              |
+
+## Issue Workflow
+
+```
+OPEN (Created)
+    ↓
+IN PROGRESS (Being worked on)
+    ↓
+RESOLVED (Fixed, awaiting verification)
+    ↓
+CLOSED (Verified and completed)
+    ↕ (Can reopen if needed)
+```
+
+## Issue Priority & Severity
+
+**Priority Levels**: Critical, High, Medium, Low, Trivial
+**Severity Levels**: Blocker, Critical, Major, Minor, Trivial
+
+## Configuration
+
+Update `.env` file with:
+
+```ini
+APP_NAME="Bug Tracking System"
+APP_URL=http://localhost:8000
+
+DB_DATABASE=bug_tracking_system
+DB_USERNAME=root
+DB_PASSWORD=
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.mailtrap.io
+# ... other mail settings
+```
+
+## Documentation
+
+- **[INSTALLATION.md](INSTALLATION.md)** - Detailed installation guide
+- **[FEATURES.md](FEATURES.md)** - Complete features reference
+- **[DATABASE.md](DATABASE.md)** - Database schema documentation
+- **[API.md](API.md)** - API endpoint documentation
+
+## Troubleshooting
+
+### Common Issues
+
+**Database connection error**
+
+```bash
+# Update .env with correct database credentials
+php artisan migrate
+```
+
+**Asset compilation issues**
+
+```bash
+npm cache clean --force
+npm install
+npm run dev
+```
+
+**Permission errors**
+
+```bash
+chmod -R 755 storage bootstrap/cache
+```
+
+See [INSTALLATION.md](INSTALLATION.md#-troubleshooting) for more solutions.
+
+## Development
+
+### Running Tests
+
+```bash
+php artisan test
+```
+
+### Viewing Logs
+
+```bash
+tail -f storage/logs/laravel.log
+```
+
+## Security
+
+Before deployment:
+
+- Set `APP_DEBUG=false` in `.env`
+- Set `APP_ENV=production`
+- Use strong passwords
+- Enable HTTPS/SSL
+- Keep dependencies updated
+- Regular security audits
+
+## Performance
+
+- Database query optimization
+- Page caching
+- Asset minification
+- Database indexing
+- Batch operations support
+
+## Support & Contact
+
+For issues or questions:
+
+1. Check [INSTALLATION.md](INSTALLATION.md) troubleshooting section
+2. Review relevant documentation
+3. Check issue tracker
+4. Contact development team
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is licensed under the MIT License - see LICENSE file for details.
+
+## Authors
+
+- Development Team: Cambodian Development Group
+- Last Updated: June 2026
+- Version: 1.0.0
+
+---
+
+**Getting Started?** Start with [INSTALLATION.md](INSTALLATION.md)
+
+**Want to learn the features?** Check [FEATURES.md](FEATURES.md)
+
+**Building an integration?** See [API.md](API.md)

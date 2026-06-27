@@ -13,7 +13,7 @@ class IssueAttachmentController extends Controller
     public function store(Request $request, $issueId)
     {
         $request->validate([
-            'attachment' => 'required|file|max:20480',
+            'attachment' => 'required|file|mimes:jpg,jpeg,png,gif,webp,pdf,doc,docx,txt|max:20480',
         ]);
 
         Issue::findOrFail($issueId);
@@ -21,7 +21,7 @@ class IssueAttachmentController extends Controller
         $file     = $request->file('attachment');
         $fileName = $file->getClientOriginalName();
         $fileType = $file->getClientMimeType();
-        $filePath = $file->store("attachments/issues/{$issueId}", 'public');
+        $filePath = $file->storeAs("attachments/issues/{$issueId}", $file->hashName(), 'public');
 
         IssueAttachment::create([
             'issue_id'    => $issueId,

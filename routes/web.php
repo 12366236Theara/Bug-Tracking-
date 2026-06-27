@@ -69,11 +69,16 @@ Route::middleware('auth')->group(function () {
     Route::get( 'my-tasks/{id}',          [MyTasksController::class, 'show'])->name('my-tasks.show');
     Route::put( 'my-tasks/{id}/status',   [MyTasksController::class, 'updateStatus'])->name('my-tasks.updateStatus');
 
-    // ── Notifications ─────────────────────────────────────────────────────────
+    // ── Notifications (user) ──────────────────────────────────────────────────
     Route::get(   'notifications',              [NotificationController::class, 'index'])->name('notifications.index');
     Route::post(  'notifications/mark-all-read',[NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
     Route::put(   'notifications/{id}/read',    [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
     Route::delete('notifications/{id}',         [NotificationController::class, 'destroy'])->name('notifications.destroy');
+
+    // ── Notifications (admin) ─────────────────────────────────────────────────
+    Route::get(  'admin/notifications',         [NotificationController::class, 'adminIndex'])->name('admin.notifications.index');
+    Route::post( 'admin/notifications',         [NotificationController::class, 'adminStore'])->name('admin.notifications.store');
+    Route::delete('admin/notifications/{id}',   [NotificationController::class, 'adminDestroy'])->name('admin.notifications.destroy');
 
     // ── Reports ───────────────────────────────────────────────────────────────
     Route::resource('reports', ReportController::class)->except(['edit', 'update']);

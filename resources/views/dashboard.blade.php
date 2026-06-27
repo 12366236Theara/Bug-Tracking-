@@ -4,9 +4,25 @@
 
 @section('content')
 <div class="mb-4">
-    <h1 class="h3 fw-bold mb-1">Dashboard</h1>
-    <p class="text-muted">Overview of your bug tracking system</p>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Dashboard</h1>
+            <p class="text-muted">Welcome back, {{ $currentUser->full_name ?? 'there' }}. You are viewing the {{ $roleLabel }} workspace.</p>
+        </div>
+        @if($isAdmin)
+            <span class="badge bg-primary-subtle text-primary px-3 py-2">Admin control center</span>
+        @else
+            <span class="badge bg-info-subtle text-info px-3 py-2">Issue tracking workspace</span>
+        @endif
+    </div>
 </div>
+
+@if($isAdmin)
+<div class="alert alert-primary border-0 shadow-sm mb-4">
+    <h5 class="fw-semibold mb-2">Admin control center</h5>
+    <p class="mb-0">Manage users, oversee projects, monitor issues, and send notifications from one place.</p>
+</div>
+@endif
 
 <!-- Statistics Cards -->
 <div class="row g-4 mb-4">
@@ -76,6 +92,55 @@
         </div>
     </div>
 </div>
+
+@if($isAdmin)
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <i class="bi bi-people-fill text-primary fs-5"></i>
+                    <h6 class="mb-0 fw-semibold">Manage users</h6>
+                </div>
+                <p class="text-muted small mb-0">Create, edit, activate, deactivate, and assign roles to users.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <i class="bi bi-folder2-open text-success fs-5"></i>
+                    <h6 class="mb-0 fw-semibold">Manage projects</h6>
+                </div>
+                <p class="text-muted small mb-0">Organize projects, add members, and keep delivery on track.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <i class="bi bi-bell-fill text-warning fs-5"></i>
+                    <h6 class="mb-0 fw-semibold">Send notifications</h6>
+                </div>
+                <p class="text-muted small mb-0">Keep the team informed with role-based updates and alerts.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <i class="bi bi-graph-up-arrow text-danger fs-5"></i>
+                    <h6 class="mb-0 fw-semibold">View reports</h6>
+                </div>
+                <p class="text-muted small mb-0">Track activity logs and review issue trends across the system.</p>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
 
 <!-- Charts -->
 <div class="row g-4 mb-4">

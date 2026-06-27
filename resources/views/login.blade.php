@@ -88,7 +88,7 @@
                             <div class="text-center mt-4">
                                 <p class="small text-muted mb-0">
                                     Don't have an account?
-                                    <a href="{{ route('register') }}" class="text-primary text-decoration-none fw-medium">Contact Admin</a>
+                                    <a href="{{ route('register') }}" class="text-primary text-decoration-none fw-medium">Create one now</a>
                                 </p>
                             </div>
                         </div>

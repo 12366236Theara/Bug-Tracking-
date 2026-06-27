@@ -28,6 +28,9 @@ class LoginController extends Controller
             // Prevent session fixation attack
             $request->session()->regenerate();
 
+            $user = Auth::user()->load('role');
+            $request->session()->put('user', $user);
+
             return redirect()->route('dashboard')
                 ->with('success', 'Login successful');
         }
@@ -42,6 +45,7 @@ class LoginController extends Controller
         Auth::logout();
 
         $request->session()->invalidate();
+        $request->session()->forget('user');
 
         $request->session()->regenerateToken();
 

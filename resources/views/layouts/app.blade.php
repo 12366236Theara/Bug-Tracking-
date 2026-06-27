@@ -1,3 +1,9 @@
+@php
+    $currentUser = Auth::check() ? Auth::user()->load('role') : null;
+    $currentRoleName = optional($currentUser->role)->role_name ?? 'User';
+    $isAdmin = str_contains(strtolower($currentRoleName), 'admin');
+@endphp
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,14 +44,22 @@
                 <i class="bi bi-bar-chart"></i>
                 <span>Reports</span>
             </a>
+            @if($isAdmin)
             <a href="{{ route('users.index') }}" class="sidebar-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
                 <i class="bi bi-people"></i>
                 <span>Users</span>
             </a>
-            <a href="{{ route('notifications.index') }}" class="sidebar-link {{ request()->routeIs('notifications.*') ? 'active' : '' }}">
+            @endif
+            <a href="{{ route('notifications.index') }}" class="sidebar-link {{ request()->routeIs('notifications.index') ? 'active' : '' }}">
                 <i class="bi bi-bell"></i>
                 <span>Notifications</span>
             </a>
+            @if($isAdmin)
+            <a href="{{ route('admin.notifications.index') }}" class="sidebar-link {{ request()->routeIs('admin.notifications.*') ? 'active' : '' }}">
+                <i class="bi bi-send-fill"></i>
+                <span>Send Notification</span>
+            </a>
+            @endif
         </nav>
     </div>
 
@@ -63,10 +77,10 @@
         <div class="ms-auto d-flex align-items-center gap-3">
             <div class="d-flex align-items-center gap-2 border-start ps-3">
                 <div class="text-end d-none d-md-block">
-                    <p class="mb-0 small fw-medium">{{ session('user')->full_name ?? 'Guest' }}</p>
-                    <p class="mb-0 small text-muted">{{ session('user')->role->role_name ?? 'User' }}</p>
+                    <p class="mb-0 small fw-medium">{{ $currentUser->full_name ?? 'Guest' }}</p>
+                    <p class="mb-0 small text-muted">{{ $currentRoleName }}</p>
                 </div>
-                <div class="avatar">{{ substr(session('user')->full_name ?? 'G', 0, 1) }}</div>
+                <div class="avatar">{{ substr($currentUser->full_name ?? 'G', 0, 1) }}</div>
                <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="btn btn-danger">

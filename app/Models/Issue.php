@@ -48,4 +48,9 @@ class Issue extends Model
     {
         return $this->belongsTo(Priority::class, 'priority_id');
     }
+
+    public function attachments()
+    {
+        return $this->hasMany(IssueAttachment::class, 'issue_id', 'issue_id');
+    }
 }
